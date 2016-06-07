@@ -1,1 +1,1 @@
-<h2 align="center">Sensors</h2>
+<h1 align="center">Sensors</h1>
