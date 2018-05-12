@@ -32,9 +32,24 @@ Here are the parts used for the test quadcopter :
 * ImmersionRC Tramp HV 5.8GHz Video Transmitter
 
 ## Wiring
+### Diagram
 This is the basic wiring diagram :
 
 [![diagram](https://raw.githubusercontent.com/dridri/bcflight/master/misc/bcflight_bb.png)](https://raw.githubusercontent.com/dridri/bcflight/master/misc/bcflight_bb.png)
 
+### Raspberry Pi's GPIO ports list :
+* BCM 2 (I²C SDA) connected to sensors I²C data line
+* BCM 3 (I²C SCL) connected to sensors I²C clock line
+* BCM 17 connected to RFM95W reset pin (used to reset the radio chip)
+* BCM 27 connected to RFM95W interrupt pin (used to detect incoming data)
+* BCM 18 connected to ESC 1 PWM/oneshot/multishot/dshot input
+* BCM 23 connected to ESC 2 PWM/oneshot/multishot/dshot input
+* BCM 24 connected to ESC 3 PWM/oneshot/multishot/dshot input
+* BCM 25 connected to ESC 4 PWM/oneshot/multishot/dshot input
+* BCM 10 (SPI MOSI) connected to RFM95W MOSI pin
+* BCM 9 (SPI MISO) connected to RFM95W MISO pin
+* BCM 11 (SPI SCLK) connected to RFM95W SCLK pin
+* BCM 8 (SPI CE0) connected to RFM95W CS pin
 
-(Next parts coming soon...)
+
+(next part coming soon...)
