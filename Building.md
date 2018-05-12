@@ -35,11 +35,11 @@ Here are the parts used for the test quadcopter :
 
 ## Wiring
 ### Diagram
-This is the basic wiring diagram :
+This is the basic wiring diagram (based on current test setup) :
 
 [![diagram](https://raw.githubusercontent.com/dridri/bcflight/master/misc/bcflight_bb.png)](https://raw.githubusercontent.com/dridri/bcflight/master/misc/bcflight_bb.png)
 
-### Raspberry Pi's GPIO ports list :
+### Raspberry Pi's GPIO ports list (current test setup) :
 * BCM 2 (I²C SDA) connected to sensors I²C data line
 * BCM 3 (I²C SCL) connected to sensors I²C clock line
 * BCM 17 connected to RFM95W reset pin (used to reset the radio chip)
