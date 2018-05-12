@@ -34,4 +34,7 @@ Here are the parts used for the test quadcopter :
 ## Wiring
 This is the basic wiring diagram :
 
-![[diagram](https://raw.githubusercontent.com/dridri/bcflight/master/misc/bcflight_bb.png)](https://raw.githubusercontent.com/dridri/bcflight/master/misc/bcflight_bb.png)
+[![diagram](https://raw.githubusercontent.com/dridri/bcflight/master/misc/bcflight_bb.png)](https://raw.githubusercontent.com/dridri/bcflight/master/misc/bcflight_bb.png)
+
+
+(Next parts coming soon...)
