@@ -55,5 +55,7 @@ Since the wiring can rapidly be fuzzy, creating a shield to plug on the raspberr
 * BCM 11 (SPI SCLK) connected to RFM95W SCLK pin
 * BCM 8 (SPI CE0) connected to RFM95W CS pin
 
+Of course most of the GPIO pins (except I²C and SPI) can be interchanged as they are configurable in the config.lua file of flight controller
+
 
 (next part coming soon...)
