@@ -12,7 +12,7 @@ Here are the parts that you will need :
 * Raspberry Pi ( 4 cores ones are preferred )
 * radio module ( wifi / nRF24L01 / SX127x / RFM95(W) )
 * IMU (Inertial Measurement Unit) or separate gyroscope and accelerometer units
-* Voltmeter 
+* I2C/SPI Voltmeter module 
 * [optional] Current sensor (optional but highly recommended to preserve battery life)
 * [optional] Raspberry Pi camera
 * [optional] 5.8GHz analog video transmitter
