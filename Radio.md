@@ -27,7 +27,7 @@ Data types :
 |  <center> 0x82 </center>  | TELEMETRY                  |         none         |[Telemetry](../blob/master/libcontroller/ControllerBase.h#L78) structure|
 |  <center> 0x83 </center>  | CONTROLS                   | [Controls](../blob/master/libcontroller/ControllerBase.h#L66) structure  |
 |  <center>0x0600</center>  | ACK_ID                     |
-|  <center> 0x60 </center>  | CALIBRATE                  | u32(full), float(altitude) | u32(status) | **full** asks the FC to calibrate all connected sensors, **altitude** holds current ground altitude (if known, else 0). Drone will answer back continuously **CALIBRATING** while calibrating, ending with **status** (0=done, otherwise error)
+|  <center> 0x60 </center>  | CALIBRATE                  | u32(full), float(altitude) | u32(status) | **full**=1 asks the FC to calibrate all connected sensors, **altitude** holds current ground altitude (if known, else 0). Drone will answer back continuously **CALIBRATING** while calibrating, ending with **status** (0=done, otherwise error)
 |  <center> 0x61 </center>  | CALIBRATING                |       not impl.      |      u32(status)     | 1=calibrating, 0=not calibrating
 |  <center> 0x62 </center>  | SET_TIMESTAMP              |    u32(timestamp)    |       not impl.      | Send current daytime to drone (in EPOCH seconds)
 |  <center> 0x63 </center>  | ARM                        |         none         |         none         | Deprecated, directly implemented in continuous CONTROLS command
@@ -74,7 +74,7 @@ Data types :
 |  <center> 0x36 </center>  | CPU_TEMP                   |
 |  <center> 0x37 </center>  | RX_QUALITY                 |
 |  <center> 0x38 </center>  | RX_LEVEL                   |
-|  <center> 0x39 </center>  | STABILIZER_FREQUENCY       |       not impl.      |      u32(freq)       | Current sensors + PID + stabilization algorithm update frequency
+|  <center> 0x39 </center>  | STABILIZER_FREQUENCY       |       not impl.      |      u32(freq)       | Current { sensors + PID + stabilization algorithm } update frequency
 |  <center> 0x40 </center>  | SET_ROLL                   |
 |  <center> 0x41 </center>  | SET_PITCH                  |
 |  <center> 0x42 </center>  | SET_YAW                    |
