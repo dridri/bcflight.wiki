@@ -11,7 +11,7 @@ Exception goes to 0x8* packets used for continuous controls update, having an 8-
 |  <center> 0x00 </center>  | UNKNOWN                    |         none         |         none         | Should never happen       |
 |  <center> 0x80 </center>  | STATUS                     |         none         | bit map of current drone status (see []()) ||
 |  <center> 0x81 </center>  | PING                       | u16(current_ticks), u16(current_ping)|u16(received_ticks)| Controller sends current tick to drone, drone sends it back, controller compares the value sent back with actual current tick
-|  <center> 0x82 </center>  | TELEMETRY                  |         none         |float(battery_volt),float(total_current_drawn),float(battery_draw),float(battery_level),u8(cpu_load),u8(cpu_temp),s8(rx_quality),s8(rx_level)|
+|  <center> 0x82 </center>  | TELEMETRY                  |         none         |float(battery_volt), float(total_current_drawn), float(battery_draw), float(battery_level), u8(cpu_load), u8(cpu_temp), s8(rx_quality), s8(rx_level)|
 |  <center> 0x83 </center>  | CONTROLS                   |
 |  <center>0x0600</center>  | ACK_ID                     |
 |  <center> 0x60 </center>  | CALIBRATE                  |
