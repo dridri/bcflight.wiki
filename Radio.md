@@ -22,10 +22,10 @@ Data types :
 |            ID             |            Name            | Ground to drone data | Drone to ground data | Comment                   |
 |---------------------------|----------------------------|----------------------|----------------------|---------------------------|
 |  <center> 0x00 </center>  | UNKNOWN                    |         none         |         none         | Should never happen       |
-|  <center> 0x80 </center>  | STATUS                     |         none         | [status](https://github.com/dridri/bcflight/blob/master/libcontroller/ControllerBase.h#L61) bitmap ||
+|  <center> 0x80 </center>  | STATUS                     |         none         | [status](../../blob/master/libcontroller/ControllerBase.h#L61) bitmap ||
 |  <center> 0x81 </center>  | PING                       | u16(current_ticks), u16(current_ping)|u16(received_ticks)| Controller sends current tick to drone, drone sends it back, controller compares the value sent back with actual current tick
-|  <center> 0x82 </center>  | TELEMETRY                  |         none         |[Telemetry](https://github.com/dridri/bcflight/blob/master/libcontroller/ControllerBase.h#L78) structure|
-|  <center> 0x83 </center>  | CONTROLS                   | [Controls](../https://github.com/dridri/bcflight/blob/master/libcontroller/ControllerBase.h#L66) structure  |
+|  <center> 0x82 </center>  | TELEMETRY                  |         none         |[Telemetry](../../blob/master/libcontroller/ControllerBase.h#L78) structure|
+|  <center> 0x83 </center>  | CONTROLS                   | [Controls](../../blob/master/libcontroller/ControllerBase.h#L66) structure  |
 |  <center>0x0600</center>  | ACK_ID                     |
 |  <center> 0x60 </center>  | CALIBRATE                  | u32(full), float(altitude) | u32(status) | **full** asks the FC to calibrate all connected sensors, **altitude** holds current ground altitude (if known, else 0). Drone will answer back continuously **CALIBRATING** while calibrating, ending with **status** (0=done, otherwise error)
 |  <center> 0x61 </center>  | CALIBRATING                |       not impl.      |      u32(status)     | 1=calibrating, 0=not calibrating
