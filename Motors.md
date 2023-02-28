@@ -8,7 +8,7 @@ There are however several possible workarounds :
 
 
 # Hacked DPI output
-Currently, the recommended setting allows to use DShot300 at a ~6KHz update rate.
+Currently, the recommended settings allow to use DShot300 at a ~6KHz update rate.
 
 /boot/config.txt
 ```
