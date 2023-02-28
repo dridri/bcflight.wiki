@@ -8,7 +8,7 @@ There are however several possible workarounds :
 
 
 ## hacked DPI output
-The video DPI output engine consists of an infinite loop triggering up to 24 GPIOs from a framebuffer. Each pixel is sent incrementally from top-left to bottom-right of image, this actually allows to output any kind of serialized binary data.
+The video DPI output engine consists of an infinite loop triggering up to 24 GPIOs from a framebuffer. Each pixel is serially sent from top-left to bottom-right of image, this actually allows to output any kind of serialized binary data.
 
 By alternating consecutive pixels between black and white its possible to produce this following pattern on each pin :
 
