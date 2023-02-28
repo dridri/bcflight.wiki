@@ -2,10 +2,26 @@ Ground and flight controllers configurations are managed by a LuaJIT instance, a
 
 # Flight controller
 
+On Raspberry Pi pin numbers are their BCM identifier, refer to https://pinout.xyz/ (`2` means __GPIO 2__ on pin header 3).
+
 ## Mandatory variables
 The flight controller is not garanteed to fly if any of these are not set up.
 
-* ### frame
+### → frame
+The `frame` variable holds the motors configuration and some specific settings related to the type of UAV.
+<br/>It must be one of the following classes :
+ * `Multicopter` <br/> _Can handle any amount of motors by using the appropriate matrix <br/> Available settings :_
+   * `motors` <br/> _list of connected motors_
+   * `matrix` <br/> _list of `Vector` defining how each motor is affected by roll/pitch/yaw/thrust values_
+   * `air_mode` <br/> _Air-Mode specific settings_
+      * `trigger` Sets the throttle speed (between 0.00 and 1.00) at which air-mode is activated, this prevents erratic movements on take-off. Once active, it will stay on until the drone is disarmed.
+      * `speed` Sets the minimum motors speed (between 0.00 and 1.00) when air-mode is active, this prevents the motors to not being able to restart because of friction while in mid-air. Should be set to the lowest possible value that keeps the motors running smoothly.
+
+The `motors` array should be a list of one or several of the following classes (they do not have to be the same, several motor types can be used on the same frame) :
+ * `BrushlessPWM( pin_number, min_µs, max_µs )` <br/>_min_µs defaults to 1060, max_µs default to 1860_
+ * `OneShot125( pin_number, min_µs, max_µs )` <br/>_min_µs defaults to 125, max_µs default to 252_
+ * `OneShot42( pin_number, min_µs, max_µs )` <br/>_min_µs defaults to 42, max_µs default to 80_
+ * `DShot( pin_number )` (recommended)
 #### Example
 ```lua
 frame = Multicopter {
@@ -33,7 +49,7 @@ frame = Multicopter {
 
 ***
 
-* ### imu
+### → imu
 #### Example
 ```lua
 -- Instanciate an ICM4xxxx sensors connected to SPI0, CS0 with 4MHz data rate
@@ -75,7 +91,7 @@ imu = IMU {
 
 ***
 
-* ### stabilizer
+### → stabilizer
 #### Example
 ```lua
 -- same scales as betaflight
@@ -96,7 +112,7 @@ stabilizer = Stabilizer {
 
 ***
 
-* ### controller
+### → controller
 
 #### Example
 ```lua
