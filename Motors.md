@@ -9,6 +9,7 @@ There are however several possible workarounds :
 
 # Hacked DPI output
 Currently, the recommended setting allows to use DShot300 at a ~6KHz update rate.
+
 /boot/config.txt
 ```
 dpi_output_format=0x1C17
@@ -17,6 +18,11 @@ dpi_mode=87
 dpi_timings=512 0 40 80 40 1 0 0 1 0 0 0 0 10000 0 9309309 6
 dtoverlay=dpi4,gpio_pin0=4,gpio_pin1=5,gpio_pin2=6,gpio_pin3=7
 dtoverlay=vc4-fkms-v3d
+```
+
+/boot/cmdline.txt, at the end of line :
+```
+vc4.fkms_max_refresh_rate=55000
 ```
 
 ## Under the hood
