@@ -25,7 +25,7 @@ dtoverlay=vc4-fkms-v3d
 vc4.fkms_max_refresh_rate=55000
 ```
 
-Modified DPI [DTS overlay](../blob/master/flight/extras/rpi/dpi4-overlay.dts) ([precompiled here](../blob/master/flight/extras/rpi/dpi4.dtbo)) 
+Modified DPI [DTS overlay](../blob/master/flight/extras/rpi/dpi4-overlay.dts) ([precompiled here](../blob/master/flight/extras/rpi/dpi4.dtbo)) copied to /boot/overlays
 
 ## Under the hood
 The video DPI output engine consists of an infinite loop triggering up to 24 GPIOs from a framebuffer. Each pixel is serially sent from top-left to bottom-right of image, this actually allows to output any kind of serialized binary data.
