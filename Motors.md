@@ -7,7 +7,19 @@ There are however several possible workarounds :
  * Hack DPI video output settings to produce high-resolution PWM / OneShot125/42 / DShot signals, this is the preferred method now but has its own caveats too (see [kms-test](https://github.com/librerpi/rpi-tools/blob/master/utils/kms-test.cpp) from [cleverca22](https://github.com/cleverca22))
 
 
-## hacked DPI output
+# Hacked DPI output
+Currently, the recommended setting allows to use DShot300 at a ~6KHz update rate.
+/boot/config.txt
+```
+dpi_output_format=0x1C17
+dpi_group=2
+dpi_mode=87
+dpi_timings=512 0 40 80 40 1 0 0 1 0 0 0 0 10000 0 9309309 6
+dtoverlay=dpi4,gpio_pin0=4,gpio_pin1=5,gpio_pin2=6,gpio_pin3=7
+dtoverlay=vc4-fkms-v3d
+```
+
+## Under the hood
 The video DPI output engine consists of an infinite loop triggering up to 24 GPIOs from a framebuffer. Each pixel is serially sent from top-left to bottom-right of image, this actually allows to output any kind of serialized binary data.
 
 By alternating consecutive pixels between black and white its possible to produce this following pattern on each pin :
