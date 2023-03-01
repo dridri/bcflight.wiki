@@ -129,8 +129,11 @@ controller = Controller {
 }
 ```
 Expo value for roll and pitch :
+<br/>
 ![](./img/expo_roll.png)
+<br/>
 Expo value for thrust :
+<br/>
 ![](./img/expo_thrust.png)
 ***
 
