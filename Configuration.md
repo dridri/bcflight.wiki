@@ -108,7 +108,7 @@ imu = IMU {
 ### → controller
 The `controller` variable is used to set how controls and telemetry communication is handled. There is currently one implementation :
  * `Controller`
-    * `expo` helps pilot to control the drone more smoothly by reducing roll-pitch-yaw control values on small movements, and increase throttle value on lower part (as drone needs at least 15~20% to lift-off, these first 20% steps are useless)
+    * `expo` helps pilot to control the drone more smoothly by reducing roll-pitch-yaw control values on small movements, and increase throttle value on lower part (as drone needs at least 15~20% to lift-off, these first 20% steps are useless). These values are the ones used by the [`stabilizer`](./#stabilizer)
 
 #### Example
 ```lua
@@ -128,11 +128,11 @@ controller = Controller {
 	full_telemetry = true
 }
 ```
-Expo value for roll and pitch :
+Expo value for roll and pitch with `4` :
 <br/>
 ![](./img/expo_roll.png)
 <br/>
-Expo value for thrust :
+Expo value for thrust with `2.25` :
 <br/>
 ![](./img/expo_thrust.png)
 ***
