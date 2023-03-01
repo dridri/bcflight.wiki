@@ -2,7 +2,8 @@ Ground and flight controllers configurations are managed by a LuaJIT instance, a
 
 # Flight controller
 
-On Raspberry Pi pin numbers are their BCM identifier, refer to https://pinout.xyz/ (`2` means __GPIO 2__ on pin header 3).
+Notes :
+ * On Raspberry Pi pin numbers are their BCM identifier, refer to https://pinout.xyz/ (`2` means __GPIO 2__ on pin header 3).
 
 ## Mandatory variables
 The flight controller is not garanteed to fly if any of these are not set up.
@@ -50,11 +51,24 @@ frame = Multicopter {
 ***
 
 ### → imu
+The `imu` (Inertial measurement Unit) variable holds the sensors and their filtering configuration.
+There is currently only one implementation :
+ * `IMU`<br/>_Available settings :_
+   * `gyroscopes` holds a list of gyroscopes that must be used by the IMU
+   * `accelerometers` holds a list of accelerometers that must be used by the IMU
+   * <s>`magnetometers` holds a list of magnetometers that must be used by the IMU</s> (not implemented yet)
+   * `altimeters` holds a list of altimeters that must be used by the IMU
+   * <s>`gpses` holds a list of GPS devices that must be used by the IMU</s> (not implemented yet)<br/><br/>
+ * `filters`<br/>Most of the filtering is handled by a simplified Kalman filter<br/>
+   * `rates` Gyroscopes filtering
+   * `accelerometer` Accelerometers filtering
+   * `attitude` Sensor fusion between gyroscopes, accelerometers and magnometers to determine absolute angular position
+
 #### Example
 ```lua
--- Instanciate an ICM4xxxx sensors connected to SPI0, CS0 with 4MHz data rate
+-- Instanciate an ICM4xxxx sensors connected to SPI-0, ChipSelect-0 with 2MHz data rate
 local imu_sensor = ICM4xxxx {
-	bus = SPI( "/dev/spidev0.0", 4000000 )
+	bus = SPI( "/dev/spidev0.0", 2000000 )
 }
 
 imu = IMU {
@@ -91,28 +105,10 @@ imu = IMU {
 
 ***
 
-### → stabilizer
-#### Example
-```lua
--- same scales as betaflight
-PID.pscale = 0.032029
-PID.iscale = 0.244381
-PID.dscale = 0.000529
---- Setup stabilizer
-stabilizer = Stabilizer {
-	loop_time = 500, -- 500 µs => 2000Hz stabilizer update
-	rate_speed = 1000, -- deg/sec
-	pid_roll = PID( 45, 70, 40 ),
-	pid_pitch = PID( 46, 70, 40 ),
-	pid_yaw = PID( 45, 90, 2 ),
-	horizon_angles = Vector( 20.0, 20.0 ), -- max inclination in degrees
-	pid_horizon = PID( 5.0, 0.0, 0.0 )
-}
-```
-
-***
-
 ### → controller
+The `controller` variable is used to set how controls and telemetry communication is handled. There is currently one implementation :
+ * `Controller`
+    * `expo` helps pilot to control the drone more smoothly by reducing roll-pitch-yaw control values on small movements, and increase throttle value on lower part (as drone needs at least 15~20% to lift-off, these first 20% steps are useless)
 
 #### Example
 ```lua
@@ -130,5 +126,41 @@ controller = Controller {
 	},
 	telemetry_rate = 20,
 	full_telemetry = true
+}
+```
+Expo value for roll and pitch :
+![](./img/expo_roll.png)
+Expo value for thrust :
+![](./img/expo_thrust.png)
+***
+
+### → stabilizer
+There is only one stabilizer implementation for now, it's responsible of producing corrected attitude/position based on current measured attitude from `imu` and desired user controls from `controler`. Generated values are passed to `frame`, which apply these to the motors according to its configuration matrix.
+ * `Stabilizer`
+    * `loop_time` Time, in micro-seconds, at which the stabilizer updates its data (reading IMU + producing new attitude / position)
+    * `rate_speed` Maximum angular speed of the drone, higher values will make drone more reactive but more uncontrollable
+    * `pid_roll` PID( _P_, _I_, _D_ ) settings for the Roll axis
+    * `pid_pitch` PID( _P_, _I_, _D_ ) settings for the Pitch axis
+    * `pid_yaw` PID( _P_, _I_, _D_ ) settings for the Yaw axis
+    * `horizon_angles` Max tilt angle when flying in horizon stabilized mode
+    * `pid_horizon` PID( _P_, _I_, _D_ ) settings for the horizon stabilized mode, this affect both Roll and Pitch axes
+
+The `PID` datatype allows to set global P, I and D scales that are applied to any `PID(...)` declarations.
+
+#### Example
+```lua
+-- same scales as betaflight
+PID.pscale = 0.032029
+PID.iscale = 0.244381
+PID.dscale = 0.000529
+--- Setup stabilizer
+stabilizer = Stabilizer {
+	loop_time = 500, -- 500 µs => 2000Hz stabilizer update
+	rate_speed = 1000, -- deg/sec
+	pid_roll = PID( 45, 70, 40 ),
+	pid_pitch = PID( 46, 70, 40 ),
+	pid_yaw = PID( 45, 90, 2 ),
+	horizon_angles = Vector( 20.0, 20.0 ),
+	pid_horizon = PID( 150, 0, 0 )
 }
 ```
