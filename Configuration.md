@@ -108,12 +108,12 @@ imu = IMU {
 ### → controller
 The `controller` variable is used to set how controls and telemetry communication is handled. There is currently one implementation :
  * `Controller`
-    * `expo` helps pilot to control the drone more smoothly by reducing roll-pitch-yaw control values on small movements, and increase throttle value on lower part (as drone needs at least 15~20% to lift-off, these first 20% steps are useless). These values are the ones used by the [`stabilizer`](#-stabilizer)
+    * `expo` helps pilot to control the drone more smoothly by reducing roll-pitch-yaw control values on small movements, and increase throttle value on lower part (as drone needs at least 15~20% to lift-off, these first 20% steps are useless). The final values are passed to the [`stabilizer`](#-stabilizer)
     * `link` holds an instance of the `Link` class that is used to communicate with ground<br/>Supported  links (see also [Links](./Links)) :
-       * SBUS
-       * SX127x
-       * Socket
-       * <s>RawWifi</s> (must be re-implemented)
+       * `SBUS` (with limited functionalities)
+       * `SX127x` (FSK / LoRa)
+       * `Socket` (TCP / UDP / UDP-Lite)
+       * <s>`RawWifi`</s> (must be re-implemented)
     * `telemetry_rate` sets how many times per second telemetry data is sent to ground, can be 0 to disable
     * `full_telemetry` sets if full telemetry must be sent ()
 
