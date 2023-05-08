@@ -59,10 +59,10 @@ There is currently only one implementation :
    * <s>`magnetometers` holds a list of magnetometers that must be used by the IMU</s> (not implemented yet)
    * `altimeters` holds a list of altimeters that must be used by the IMU
    * <s>`gpses` holds a list of GPS devices that must be used by the IMU</s> (not implemented yet)<br/><br/>
- * `filters`<br/>Most of the filtering is handled by a simplified Kalman filter<br/>
-   * `rates` Gyroscopes filtering
-   * `accelerometer` Accelerometers filtering
-   * `attitude` Sensor fusion between gyroscopes, accelerometers and magnometers to determine absolute angular position
+   * `filters`<br/>Most of the filtering is handled by a simplified Kalman filter<br/>
+     * `rates` Gyroscopes filtering
+     * `accelerometer` Accelerometers filtering
+     * `attitude` Sensor fusion between gyroscopes, accelerometers and magnometers to determine absolute angular position
 
 #### Example
 ```lua
